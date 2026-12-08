@@ -31,3 +31,11 @@ Supabase Dashboard → Database → Backups (enable PITR on paid plan). Report C
 
 ## Environment variables (Vercel)
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable), `SUPABASE_SERVICE_ROLE_KEY` (sensitive, server-only), `SUPER_ADMIN_EMAIL`, `WHATSAPP_*`, `TELEPHONY_WEBHOOK_SECRET`, `CRON_SECRET`.
+
+## Troubleshooting
+- **"Database error querying schema" on Super Admin login:** caused by creating a user via direct
+  SQL insert into `auth.users` — GoTrue requires the token columns (`confirmation_token`,
+  `recovery_token`, `email_change_token_new`, `email_change`) to be empty strings, not NULL.
+  Fixed on 2026-12-08 by setting them to `''`. **Never insert users directly into `auth.users`.**
+  To add an admin: have the person sign up normally, then run
+  `INSERT INTO public.platform_admins(user_id) SELECT id FROM auth.users WHERE email='...';`
