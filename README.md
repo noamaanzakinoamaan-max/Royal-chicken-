@@ -11,3 +11,9 @@ Implemented: server-side session login, tenant-scoped reads and writes for the d
 ## Supabase foundation (not connected to the prototype)
 
 `supabase/migrations/202612080001_foundation.sql` is an initial PostgreSQL schema with row-level policies, tenant-bound foreign keys and transactional functions for single-item sales and manual subscription review. It has not been applied or security-tested; the local prototype still uses SQLite. Before production, add account and admin provisioning, a real Supabase-authenticated application, comprehensive isolation/concurrency tests, and the missing modules listed above. Never put a service-role key in browser code. A payment reference is not proof of payment; review must follow independent verification.
+
+## Hosted Supabase adapter (work in progress)
+
+`npm run build` creates a static Vercel-compatible build in `dist/` when `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are set. Only use a publishable/anon key, never a service-role or secret key. The hosted build uses Supabase Auth, keeps the session in memory, and calls the RLS-protected tables and RPCs in the foundation migration. Reloading the page requires signing in again. The SQLite demo remains available through `npm start` and is separate from the hosted build.
+
+**Do not deploy for real shops yet:** the migration is not applied or tested on Supabase, users and shop memberships cannot be provisioned from the application, and the admin portal and many required features remain absent. The hosted adapter and its authorization boundaries have not yet been integration-tested. Dashboard lists are capped at 1,000 records, so their totals are not reliable for larger datasets. Test all RLS, subscription, concurrent sales, and recovery workflows against a disposable database before any production use.
