@@ -48,9 +48,18 @@ async function request(path, options={}) {
     const sales=value(salesResult).map(sale);
     const products=value(productsResult).map(p=>({...p,price:Number(p.price),cost:Number(p.cost),stock:Number(p.stock)}));
     const customers=value(customersResult).map(c=>({...c,credit:Number(c.credit)}));
+    let suppliers=[], purchases=[], expenses=[];
+    if(membership.role==='owner') {
+      const [a,b,c]=await Promise.all([
+        client.from('suppliers').select('*').eq('shop_id',shopId).order('created_at',{ascending:false}).limit(1000),
+        client.from('purchases').select('*,suppliers(name),products(name)').eq('shop_id',shopId).order('created_at',{ascending:false}).limit(1000),
+        client.from('expenses').select('*').eq('shop_id',shopId).order('created_at',{ascending:false}).limit(1000)
+      ]);
+      suppliers=value(a); purchases=value(b); expenses=value(c);
+    }
     const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const todaySales=value(salesResult).filter(s=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.created_at))===today);
-    return {sales,products,customers,subscription:membership.shops,summary:{revenue:todaySales.reduce((n,s)=>n+Number(s.total),0),orders:todaySales.length,customers:customers.length,stock:products.reduce((n,p)=>n+p.stock,0)}};
+    return {sales,products,customers,suppliers,purchases,expenses,subscription:membership.shops,summary:{revenue:todaySales.reduce((n,s)=>n+Number(s.total),0),orders:todaySales.length,customers:customers.length,stock:products.reduce((n,p)=>n+p.stock,0)}};
   }
   if (path === '/customers' && options.method==='POST') {
     value(await client.from('customers').insert({shop_id:shopId,name:String(params.name||'').trim(),phone:String(params.phone||'').trim()})); return {ok:true};
@@ -60,6 +69,15 @@ async function request(path, options={}) {
   }
   if (path === '/sales' && options.method==='POST') {
     const id=value(await client.rpc('create_sale',{p_shop:shopId,p_product:params.productId,p_quantity:Number(params.quantity),p_payment:String(params.payment||'').toLowerCase(),p_customer_name:params.customer||'Walk-in Customer'})); return {ok:true,id};
+  }
+  if (path === '/suppliers' && options.method==='POST') {
+    value(await client.from('suppliers').insert({shop_id:shopId,name:String(params.name||'').trim(),phone:String(params.phone||'').trim()||null})); return {ok:true};
+  }
+  if (path === '/purchases' && options.method==='POST') {
+    const id=value(await client.rpc('record_purchase',{p_shop:shopId,p_supplier:params.supplierId,p_product:params.productId,p_quantity:Number(params.quantity),p_unit_cost:Number(params.cost)})); return {ok:true,id};
+  }
+  if (path === '/expenses' && options.method==='POST') {
+    const id=value(await client.rpc('record_expense',{p_shop:shopId,p_description:params.description,p_amount:Number(params.amount)})); return {ok:true,id};
   }
   if (path === '/payments' && options.method==='POST') {
     const id=value(await client.rpc('submit_payment',{p_shop:shopId,p_utr:params.utr})); return {ok:true,id};
