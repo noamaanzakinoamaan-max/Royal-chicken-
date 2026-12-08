@@ -44,7 +44,7 @@ export default function AuthForm({ variant }: { variant: 'shop' | 'admin' | 'sta
           <div><label className="label">Password</label><input className="input" type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" /></div>
           {error && <p className="text-sm bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">{error}</p>}
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : isAdmin ? 'Login as Super Admin' : 'Login to My Shop'}</button>
-          {!isAdmin && <p className="text-xs text-center text-zinc-500">New shop? <Link className="text-orange-600 font-semibold" href="/register">Start free trial</Link> · <Link className="text-orange-600 font-semibold" href="/admin/login">Super Admin login</Link></p>}
+          {!isAdmin && <p className="text-xs text-center text-zinc-500">New shop? <Link className="text-orange-600 font-semibold" href="/register">Start free trial</Link></p>}
           {isAdmin && <p className="text-xs text-center text-zinc-500">Only the platform owner (Noamaan Shaikh) can access this panel.</p>}
         </form>
       </div>
