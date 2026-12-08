@@ -15,12 +15,12 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur sticky top-0 z-10">
-        <div className="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-lg"><span className="bg-orange-600 text-white rounded-xl p-1.5"><Store size={20} /></span> ChickenOS</div>
-          <nav className="flex items-center gap-2">
-            <Link href="/login" className="btn-secondary !py-2">Shop Login</Link>
-            <Link href="/admin/login" className="btn-secondary !py-2">Admin</Link>
-            <Link href="/register" className="btn-primary !py-2">Start Free Trial</Link>
+        <div className="mx-auto max-w-6xl px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-bold text-lg min-w-0"><span className="bg-orange-600 text-white rounded-xl p-1.5 shrink-0"><Store size={20} /></span> <span className="truncate">ChickenOS</span></div>
+          <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="Main">
+            <Link href="/login" className="btn-secondary !px-3 !py-2 whitespace-nowrap">Shop Login</Link>
+            <Link href="/admin/login" className="btn-secondary !px-3 !py-2 whitespace-nowrap hidden sm:inline-flex">Admin</Link>
+            <Link href="/register" className="btn-primary !px-3 !py-2 whitespace-nowrap">Start Free Trial</Link>
           </nav>
         </div>
       </header>
