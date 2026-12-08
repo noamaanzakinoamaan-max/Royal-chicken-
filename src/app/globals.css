@@ -20,3 +20,15 @@ body { @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antia
   #receipt { position: absolute; left: 0; top: 0; width: 80mm; }
   .no-print { display: none !important; }
 }
+
+/* ---- PWA / mobile UX polish ---- */
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+body { overscroll-behavior-y: none; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 767px) {
+  /* Prevent iOS auto-zoom on input focus (needs >=16px) */
+  input, select, textarea { font-size: 16px !important; }
+}
+* { scrollbar-width: thin; }
+:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
+button, a { touch-action: manipulation; }

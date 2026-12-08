@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Store, ShoppingCart, Package, Users, IndianRupee, ShieldCheck, Smartphone, BarChart3 } from 'lucide-react';
+import { InstallButton } from '@/components/Pwa';
 
 const features = [
   { icon: ShoppingCart, title: 'Fast KG-based POS', desc: 'Whole chicken, boneless, wings, legs, liver — weight-based billing with instant stock deduction and thermal receipts.' },
@@ -31,6 +32,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/register" className="btn-primary !px-6 !py-3 !text-base">Start 7-Day Free Trial</Link>
             <Link href="/login" className="btn-secondary !px-6 !py-3 !text-base">Open My Shop Dashboard</Link>
+            <InstallButton className="btn-secondary !px-6 !py-3 !text-base" />
           </div>
           <div className="mt-8 inline-flex items-center gap-2 card px-5 py-3 text-sm"><IndianRupee className="text-orange-600" size={18} /> <b>₹199/month</b> per shop · UPI payment · Cancel anytime · Your data is never deleted</div>
         </section>

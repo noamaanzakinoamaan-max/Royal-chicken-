@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase-browser';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function AuthForm({ variant }: { variant: 'shop' | 'admin' | 'staff' }) {
   const router = useRouter();
@@ -10,6 +11,7 @@ export default function AuthForm({ variant }: { variant: 'shop' | 'admin' | 'sta
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPw, setShowPw] = useState(false);
   const isAdmin = variant === 'admin';
 
   async function submit(e: React.FormEvent) {
@@ -41,7 +43,7 @@ export default function AuthForm({ variant }: { variant: 'shop' | 'admin' | 'sta
         </div>
         <form onSubmit={submit} className="card p-6 space-y-4">
           <div><label className="label">Email</label><input className="input" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@shop.com" autoComplete="email" /></div>
-          <div><label className="label">Password</label><input className="input" type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" /></div>
+          <div><label className="label">Password</label><div className="relative"><input className="input !pr-11" type={showPw ? 'text' : 'password'} required value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" /><button type="button" aria-label={showPw ? 'Hide password' : 'Show password'} onClick={() => setShowPw(!showPw)} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-zinc-400 hover:text-zinc-600">{showPw ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></div>
           {error && <p className="text-sm bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">{error}</p>}
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : isAdmin ? 'Login as Super Admin' : 'Login to My Shop'}</button>
           {!isAdmin && <p className="text-xs text-center text-zinc-500">New shop? <Link className="text-orange-600 font-semibold" href="/register">Start free trial</Link></p>}
